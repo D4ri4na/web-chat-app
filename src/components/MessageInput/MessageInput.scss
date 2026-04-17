@@ -1,0 +1,74 @@
+@import '../../styles/variables';
+
+.message-input-wrapper {
+  padding: 10px 20px;
+  border-top: 1px solid $color-border;
+  position: relative;
+}
+
+.attach-menu {
+  position: absolute;
+  bottom: 60px;
+  left: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.14);
+  padding: 10px;
+  width: 160px;
+  z-index: 10;
+}
+
+.attach-menu__item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  &:hover { background-color: #f5f5f5; border-radius: 6px; }
+  .icon { color: $color-primary; font-size: 16px; }
+}
+
+.message-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.message-form__attach {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: $color-text-secondary;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.message-form__input {
+  flex: 1;
+  background-color: #EFEFEF;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: $font-size-sm;
+  outline: none;
+}
+
+.message-form__send {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: $color-primary;
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+}

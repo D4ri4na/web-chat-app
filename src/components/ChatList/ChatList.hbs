@@ -1,0 +1,28 @@
+<div class="chat-list">
+  <div class="chat-list__header">
+    <a href="/profile" class="chat-list__profile-link">Perfil &gt;</a>
+    <div class="chat-list__search">
+      <input type="text" class="chat-list__search-input" placeholder="Q  Search" />
+    </div>
+  </div>
+  
+  <div class="chat-list__items">
+    {{#each chats}}
+    <div class="chat-list__item {{#if @root.selectedChatId}}{{#if (eq this.id @root.selectedChatId)}}chat-list__item--active{{/if}}{{/if}}" data-chat-id="{{this.id}}">
+      <div class="chat-list__avatar"></div>
+      <div class="chat-list__content">
+        <div class="chat-list__row">
+          <span class="chat-list__name">{{this.name}}</span>
+          <span class="chat-list__time">{{this.lastMessageTime}}</span>
+        </div>
+        <div class="chat-list__row">
+          <span class="chat-list__preview">{{this.lastMessage}}</span>
+          {{#if this.unreadCount}}
+          <span class="chat-list__badge">{{this.unreadCount}}</span>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+</div>

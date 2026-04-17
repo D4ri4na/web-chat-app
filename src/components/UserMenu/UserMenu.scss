@@ -1,0 +1,88 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu__trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: $spacing-md;
+  border-radius: $border-radius-md;
+  @include transition(background-color);
+  font-size: $font-size-lg;
+
+  &:hover {
+    background-color: $color-bg-secondary;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  @include focus-outline;
+}
+
+.user-menu__dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: $color-bg-primary;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-lg;
+  min-width: 180px;
+  z-index: $z-index-dropdown;
+  margin-top: $spacing-sm;
+  animation: slideDown 0.2s ease;
+
+  &--hidden {
+    display: none;
+  }
+}
+
+.user-menu__item {
+  padding: $spacing-md $spacing-lg;
+  color: $color-text-primary;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  border-bottom: 1px solid $color-bg-tertiary;
+  cursor: pointer;
+  @include transition(background-color);
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: $font-size-base;
+  font-family: $font-family-base;
+
+  &:hover {
+    background-color: $color-bg-secondary;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &--danger {
+    color: $color-danger;
+  }
+
+  @include focus-outline;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

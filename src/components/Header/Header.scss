@@ -1,0 +1,44 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.header {
+  padding: $spacing-lg;
+  background-color: $color-bg-primary;
+  border-bottom: 1px solid $color-border;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header__title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+.header__actions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.header__menu-btn {
+  background: none;
+  border: none;
+  font-size: $font-size-lg;
+  cursor: pointer;
+  padding: $spacing-md;
+  border-radius: $border-radius-md;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: $color-bg-secondary;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  @include focus-outline;
+}

@@ -1,0 +1,57 @@
+{{#if chat}}
+<div class="chat-window">
+  <div class="chat-window__header">
+    <div class="chat-window__info">
+      <div class="chat-window__avatar"></div>
+      <span class="chat-window__name">{{chat.name}}</span>
+    </div>
+    
+    <div class="chat-window__options-wrapper">
+      <button class="chat-window__dots" data-action="toggle-menu">⋮</button>
+      
+      <div class="chat-window__menu is-hidden" id="header-menu">
+        <button class="chat-window__menu-item" data-action="add-user">
+          <span class="icon">⊕</span> Agregar usuario
+        </button>
+        <button class="chat-window__menu-item" data-action="delete-user">
+          <span class="icon">⊗</span> Eliminar usuario
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-window__messages">
+    <div class="chat-window__date">19 de Junio</div>
+    {{#each messages}}
+      <div class="chat-message {{#if (eq this.senderId ../currentUser.id)}}chat-message--out{{else}}chat-message--in{{/if}}">
+        <div class="chat-message__bubble">
+          {{this.text}}
+          <span class="chat-message__time">{{this.timestamp}}</span>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <div id="message-input-container"></div>
+  
+  <div class="modal is-hidden" id="delete-user-modal">
+    <div class="modal__overlay" data-action="close-modal"></div>
+    <div class="modal__content">
+      <h3 class="modal__title">Eliminar Usuario</h3>
+      <div class="modal__field">
+        <label class="modal__label">Login</label>
+        <input type="text" class="modal__input" value="ivanivanov" />
+      </div>
+      <button class="modal__btn-primary">Eliminar</button>
+    </div>
+  </div>
+
+</div>
+{{else}}
+<div class="chat-window chat-window--empty">
+  <div class="empty-state">
+    <div class="empty-state__icon">💬</div>
+    <p>Elige un chat para enviar el mensaje</p>
+  </div>
+</div>
+{{/if}}

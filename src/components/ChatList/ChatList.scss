@@ -1,0 +1,115 @@
+@import '../../styles/variables';
+
+.chat-list {
+  width: 310px;
+  height: 100%;
+  background-color: $color-bg-secondary;
+  border-right: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-list__header {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-list__profile-link {
+  align-self: flex-end;
+  color: $color-text-secondary;
+  text-decoration: none;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  
+  &:hover { color: $color-primary; }
+}
+
+.chat-list__search-input {
+  width: 100%;
+  padding: 8px;
+  background-color: #EFEFEF;
+  border: none;
+  border-radius: 5px;
+  text-align: center;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  outline: none;
+
+  &:focus { background-color: #e0e0e0; }
+}
+
+.chat-list__items {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-list__item {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-top: 1px solid $color-border;
+
+  &:hover { background-color: #f0f0f0; }
+
+  &--active {
+    background-color: $color-bg-active;
+    &:hover { background-color: $color-bg-active; }
+  }
+}
+
+.chat-list__avatar {
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background-color: #EFEFEF;
+  flex-shrink: 0;
+}
+
+.chat-list__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chat-list__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-list__name {
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+}
+
+.chat-list__time {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.chat-list__preview {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.chat-list__badge {
+  background-color: $color-primary;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  min-width: 20px;
+  text-align: center;
+}
